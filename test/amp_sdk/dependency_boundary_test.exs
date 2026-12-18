@@ -19,8 +19,8 @@ defmodule AmpSdk.DependencyBoundaryTest do
     assert Mix.Project.config()[:elixir] == "~> 1.19"
   end
 
-  test "publish mode selects cli_subprocess_core 0.8 from Hex" do
-    assert {:cli_subprocess_core, "~> 0.9.5"} =
+  test "publish mode selects the current cli_subprocess_core from Hex" do
+    assert {:cli_subprocess_core, "~> 0.11.0"} =
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
   end
 

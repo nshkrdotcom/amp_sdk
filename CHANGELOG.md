@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Refresh CLI Subprocess Core to 0.11.0 and update the dependency lock.
+
 Next release: **0.9.3**.
 
 ### Changed
