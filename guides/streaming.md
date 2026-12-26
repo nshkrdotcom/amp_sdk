@@ -199,3 +199,12 @@ case Task.yield(task, 30_000) || Task.shutdown(task) do
   nil -> IO.puts("Timed out")
 end
 ```
+
+## Stopping a dedicated run
+
+`AmpSdk.Runtime.CLI.start_attempt(options, control)` returns `{:ok, pid, info, handle}` for a dedicated session. To stop and wait, call `CliSubprocessCore.Attempt.close(handle, :user_requested, 6_000)`. Use `CliSubprocessCore.Attempt.await(handle, 6_000)` for a passive wait.
+
+A cancellation acknowledgment records the decision. Check the receipt for
+`:transport_closed` before reusing resources. A wait timeout leaves cleanup
+running. Local transport closure cannot prove descendant exit, remote
+termination or the end of billing.
