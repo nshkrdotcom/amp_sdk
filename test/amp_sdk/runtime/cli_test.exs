@@ -18,6 +18,29 @@ defmodule AmpSdk.Runtime.CLITest do
     TestSupport.write_executable!(dir, "amp", script)
   end
 
+  @tag :tmp_dir
+  test "a dedicated runtime attempt observes cancellation separately from close", %{tmp_dir: dir} do
+    path = Path.join(dir, "fixture")
+    File.write!(path, "#!/bin/sh\nexec sleep 30\n")
+    File.chmod!(path, 0o755)
+
+    TestSupport.with_env(%{"AMP_CLI_PATH" => path}, fn ->
+      assert {:ok, session, info, h} =
+               CLI.start_attempt(
+                 input: "fixture",
+                 options: %Options{},
+                 subscriber: {self(), make_ref()}
+               )
+
+      refute Map.has_key?(info, :attempt)
+
+      assert {:ok, %{decision: :cancelled, cleanup: %{status: :clean}}} =
+               CliSubprocessCore.Attempt.close(h)
+
+      assert :ok = CLI.close(session)
+    end)
+  end
+
   describe "start_session/1" do
     test "builds a core session with Amp-compatible invocation args and env" do
       dir = TestSupport.tmp_dir!("amp_runtime_cli")

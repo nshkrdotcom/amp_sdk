@@ -9,7 +9,7 @@
 
 # Amp SDK for Elixir
 
-Amp SDK **0.9.3** requires `cli_subprocess_core ~> 0.12.0`.
+Amp SDK **0.10.0** requires `cli_subprocess_core ~> 0.13.0`.
 
 An idiomatic Elixir SDK for [Amp](https://ampcode.com) (by Sourcegraph) -- the agentic coding assistant. Wraps the Amp CLI with streaming JSON output, multi-turn conversations, thread management, MCP server integration, and fine-grained permission control.
 
@@ -44,7 +44,7 @@ Add `amp_sdk` to your dependencies in `mix.exs`:
 ```elixir
 def deps do
   [
-    {:amp_sdk, "~> 0.9.3"}
+    {:amp_sdk, "~> 0.10.0"}
   ]
 end
 ```
@@ -906,6 +906,10 @@ session-control vocabulary used elsewhere in the CLI stack.
 This repo does **not** advertise a synthetic `system_prompt` surface through that runtime-neutral
 path. If a higher layer needs prompt intervention, it must use honest Amp thread controls rather
 than assume Claude/Gemini-style system prompt support exists here.
+
+## Observing cleanup
+
+Use `AmpSdk.Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle. A cancellation acknowledgment records a decision. A clean receipt confirms closure of the dedicated transport only. It cannot certify descendant or remote provider termination. Await the handle within 30 seconds of settlement.
 
 ## License
 

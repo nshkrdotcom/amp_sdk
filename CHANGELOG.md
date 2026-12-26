@@ -5,6 +5,12 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.10.0] - 2026-12-25
+
+### Added
+
+- Use `Runtime.CLI.start_attempt/2` to receive a dedicated session and a cleanup handle.
+
 ## [0.9.3] - 2026-12-25
 
 - Require `cli_subprocess_core ~> 0.12.0` for compatibility with ASM 0.18.0.
@@ -295,6 +301,7 @@ and the required environment/dependency changes.
 - Low-level transport errors can now be normalized with `AmpSdk.Transport.error_to_error/2`.
 - Timeout defaults are now centralized in the internal defaults module and reused by review/stream/transport paths.
 
+[0.10.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.9.3...v0.10.0
 [0.9.3]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.9.0...v0.9.2
 [0.9.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.8.0...v0.9.0

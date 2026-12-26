@@ -92,11 +92,16 @@ defmodule AmpSdk.Runtime.CLI do
   end
 
   @type start_option ::
-          {:input, execute_input()}
+          {:attempt, struct() | nil}
+          | {:input, execute_input()}
           | {:options, Options.t()}
           | {:subscriber, pid() | {pid(), reference() | :legacy}}
           | {:metadata, map()}
           | {:session_event_tag, atom()}
+
+  @doc "Start a dedicated CLI session with a separately awaitable cleanup handle."
+  def start_attempt(opts, control \\ []),
+    do: CliSubprocessCore.Attempt.start(__MODULE__, opts, control)
 
   @spec start_session([start_option()]) ::
           {:ok, pid(), %{info: map(), projection_state: map()}} | {:error, term()}
@@ -115,6 +120,8 @@ defmodule AmpSdk.Runtime.CLI do
           command_spec,
           Keyword.take(opts, [:subscriber, :metadata, :session_event_tag])
         )
+
+      session_opts = Keyword.merge(session_opts, Keyword.take(opts, [:attempt]))
 
       case Session.start_session(session_opts) do
         {:ok, session, info} ->
