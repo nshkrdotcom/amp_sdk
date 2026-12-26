@@ -1,22 +1,15 @@
 # Changelog
 
-[0.9.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.8.0...v0.9.0
-
 All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [0.9.3] - 2026-12-25
 
-- Refresh CLI Subprocess Core to 0.11.0 and update the dependency lock.
-
-Next release: **0.9.3**.
-
-### Changed
-
-- Require `cli_subprocess_core ~> 0.9.5` and Zoi 0.19.0; refresh all dependency requirements and the complete Hex lockfile to current stable releases.
-- Consume the current shared model catalogs and independently published Execution Plane component releases.
+- Require `cli_subprocess_core ~> 0.12.0` for compatibility with ASM 0.18.0.
+- Use local Core for sibling development and Hex for package builds.
+- Support Zoi 0.19 and 0.20 and refresh the dependency lock.
 
 ## [0.9.2] - 2026-09-29
 
@@ -303,6 +296,9 @@ and the required environment/dependency changes.
 - Low-level transport errors can now be normalized with `AmpSdk.Transport.error_to_error/2`.
 - Timeout defaults are now centralized in the internal defaults module and reused by review/stream/transport paths.
 
+[0.9.3]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.9.2...v0.9.3
+[0.9.2]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.9.0...v0.9.2
+[0.9.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.5.0...v0.6.0

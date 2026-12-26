@@ -9,7 +9,7 @@
 
 # Amp SDK for Elixir
 
-Next release: **0.9.3** (unreleased).
+Amp SDK **0.9.3** requires `cli_subprocess_core ~> 0.12.0`.
 
 An idiomatic Elixir SDK for [Amp](https://ampcode.com) (by Sourcegraph) -- the agentic coding assistant. Wraps the Amp CLI with streaming JSON output, multi-turn conversations, thread management, MCP server integration, and fine-grained permission control.
 

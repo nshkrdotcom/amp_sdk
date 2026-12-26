@@ -4,6 +4,7 @@ defmodule AmpSdk.DependencyBoundaryTest do
   @repo_root Path.expand("../..", __DIR__)
   @forbidden_deps [
     :agent_session_manager,
+    :grok_cli_sdk,
     :gemini_cli_sdk,
     :claude_agent_sdk,
     :codex_sdk,
@@ -20,7 +21,7 @@ defmodule AmpSdk.DependencyBoundaryTest do
   end
 
   test "publish mode selects the current cli_subprocess_core from Hex" do
-    assert {:cli_subprocess_core, "~> 0.11.0"} =
+    assert {:cli_subprocess_core, "~> 0.12.0"} =
              List.keyfind(standalone_deps(), :cli_subprocess_core, 0)
   end
 
@@ -48,7 +49,9 @@ defmodule AmpSdk.DependencyBoundaryTest do
       "Mix.Project.config()[:deps] |> :erlang.term_to_binary() |> Base.encode64() |> IO.puts()"
 
     {output, 0} =
-      System.cmd("mix", ["run", "--no-start", "--no-compile", "--no-deps-check", "-e", code],
+      System.cmd(
+        "mix",
+        ["run", "--no-start", "--no-compile", "--no-deps-check", "-e", code, "--", "hex.build"],
         cd: Path.expand("../..", __DIR__),
         env: [{"MIX_WORKSPACE_OPS_BOOTSTRAP", nil}, {"MIX_EXS", nil}],
         stderr_to_stdout: true

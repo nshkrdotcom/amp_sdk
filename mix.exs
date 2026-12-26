@@ -59,7 +59,7 @@ defmodule AmpSdk.MixProject do
   end
 
   defp cli_subprocess_core_dep do
-    workspace_dep({:cli_subprocess_core, "~> 0.11.0"})
+    workspace_dep({:cli_subprocess_core, "~> 0.12.0"})
   end
 
   defp description do
@@ -206,9 +206,20 @@ defmodule AmpSdk.MixProject do
   defp before_closing_body_tag(:epub), do: ""
 
   defp workspace_dep(committed) do
-    if function_exported?(MixWorkspaceOpsBootstrap, :dep, 2),
-      do: apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__]),
-      else: committed
+    cond do
+      Enum.any?(System.argv(), &(&1 in ["hex.build", "hex.publish"])) ->
+        committed
+
+      function_exported?(MixWorkspaceOpsBootstrap, :dep, 2) ->
+        apply(MixWorkspaceOpsBootstrap, :dep, [committed, __DIR__])
+
+      "deps" not in Path.split(__DIR__) and
+          File.exists?(Path.expand("../cli_subprocess_core/mix.exs", __DIR__)) ->
+        {:cli_subprocess_core, path: "../cli_subprocess_core", override: true}
+
+      true ->
+        committed
+    end
   end
 
   defp package do
