@@ -29,7 +29,7 @@ defmodule AmpSdk.ReleasePreparationTest do
     assert header =~ ~s(src="assets/amp_sdk.svg")
     assert header =~ ~s(width="200")
     assert header =~ ~s(href="https://github.com/nshkrdotcom/amp_sdk")
-    assert header =~ ~s(href="LICENSE")
+    assert header =~ ~s(href="https://github.com/nshkrdotcom/amp_sdk/blob/main/LICENSE")
     assert length(Regex.scan(~r/img\.shields\.io/, header)) == 2
   end
 end

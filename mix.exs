@@ -85,10 +85,7 @@ defmodule AmpSdk.MixProject do
         {"guides/error-handling.md", title: "Error Handling"},
         {"guides/testing.md", title: "Testing"},
         {"guides/tools-and-management.md", title: "Tools And Management"},
-        {"guides/migrating-to-0.7.md", title: "Migrating to 0.7"},
-        {"guides/migrating-to-0.8.md", title: "Migrating to 0.8"},
-        {"guides/migrating-to-0.6.md", title: "Migrating to 0.6"},
-        {"guides/provider_behavior_manifest.md", title: "Provider Behavior Manifest"},
+        {"guides/migrating-to-0.9.md", title: "Migrating to 0.9"},
         {"examples/README.md", title: "Examples", filename: "examples"},
         {"CHANGELOG.md", title: "Changelog"},
         {"LICENSE", title: "License"}
@@ -107,14 +104,11 @@ defmodule AmpSdk.MixProject do
         ],
         Quality: [
           "guides/error-handling.md",
-          "guides/testing.md",
-          "guides/provider_behavior_manifest.md"
+          "guides/testing.md"
         ],
         Examples: ["examples/README.md"],
         Reference: [
-          "guides/migrating-to-0.8.md",
-          "guides/migrating-to-0.7.md",
-          "guides/migrating-to-0.6.md",
+          "guides/migrating-to-0.9.md",
           "CHANGELOG.md",
           "LICENSE"
         ]

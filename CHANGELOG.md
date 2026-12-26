@@ -19,7 +19,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Update all dependency requirements and regenerate lockfiles against current published releases, including `cli_subprocess_core ~> 0.9.3`.
 
-
 ## [0.9.0] - 2026-09-17
 
 ### Changed
@@ -80,7 +79,7 @@ No installed and authenticated Amp CLI was available for this release
 environment. Completion-only and structured-output behavior therefore remain
 unsupported rather than being inferred from native flags.
 
-See [Migrating to 0.7](guides/migrating-to-0.7.md).
+See [Migrating to 0.7](https://github.com/nshkrdotcom/amp_sdk/blob/v0.9.2/guides/migrating-to-0.7.md).
 
 ## [0.6.0] - 2026-07-13
 
@@ -144,7 +143,7 @@ See [Migrating to 0.7](guides/migrating-to-0.7.md).
   `external_runtime_transport`; execution transport remains owned by
   `cli_subprocess_core`.
 
-See [Migrating to 0.6](guides/migrating-to-0.6.md) for the compatibility audit
+See [Migrating to 0.6](https://github.com/nshkrdotcom/amp_sdk/blob/v0.9.2/guides/migrating-to-0.6.md) for the compatibility audit
 and the required environment/dependency changes.
 
 ## [0.5.0] - 2026-04-06
@@ -303,7 +302,7 @@ and the required environment/dependency changes.
 [0.7.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.5.0...v0.6.0
 [0.5.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.4.0...v0.5.0
-[0.4.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.3.0...v0.4.0
-[0.3.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.2.0...v0.3.0
+[0.4.0]: https://github.com/nshkrdotcom/amp_sdk/compare/162a7bc13cad9c6e0f971bd90090e1f157fa07f1...v0.4.0
+[0.3.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.2.0...162a7bc13cad9c6e0f971bd90090e1f157fa07f1
 [0.2.0]: https://github.com/nshkrdotcom/amp_sdk/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/nshkrdotcom/amp_sdk/releases/tag/v0.1.0

@@ -3,8 +3,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nshkrdotcom/amp_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Famp_sdk-24292e?logo=github" alt="GitHub"/></a>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"/></a>
+  <a href="https://github.com/nshkrdotcom/amp_sdk"><img src="https://img.shields.io/badge/GitHub-nshkrdotcom%2Famp__sdk-24292e?logo=github" alt="GitHub"></a>
+  <a href="https://github.com/nshkrdotcom/amp_sdk/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
 </p>
 
 # Amp SDK for Elixir
@@ -23,9 +23,6 @@ An idiomatic Elixir SDK for [Amp](https://ampcode.com) (by Sourcegraph) -- the a
 - `guides/streaming.md` - event flow and result handling
 - `guides/threads.md` - thread lifecycle and continuation
 - `guides/testing.md` - local validation workflow
-- `guides/migrating-to-0.7.md` - capability, timeout, and result migration notes
-- `guides/provider_behavior_manifest.md` - evidence for Amp-native feature
-  translation
 
 ---
 
@@ -632,28 +629,6 @@ Execution failed or hit max turns.
 | `AmpSdk.Types.MCPServer` | Typed MCP list entries from `mcp_list/1` |
 | `AmpSdk.Error` | Unified error envelope used by tuple-based APIs |
 
-### Ownership Boundary
-
-The final Phase 4 boundary for Amp is:
-
-- `AmpSdk.Stream`, `AmpSdk.Runtime.CLI`, and `AmpSdk.Command` now sit above the
-  shared `cli_subprocess_core` session and command lanes
-- no separate Amp-owned transport wrapper or common subprocess runtime remains
-  in this repo
-
-Repo-local ownership is limited to the Amp-facing CLI/runtime wrapper,
-execution-surface preservation, Amp-specific option and environment shaping,
-typed message/result projection, and the public thread/permission/MCP
-management helpers.
-
-The release and composition model is:
-
-- the common Amp profile stays built into `cli_subprocess_core`
-- `amp_sdk` remains the provider-specific runtime-kit package above that shared
-  core
-- no separate ASM extension seam is introduced unless Amp later proves a real
-  richer provider-native surface that should sit above the normalized kernel
-
 If `amp_sdk` is installed alongside `agent_session_manager`, ASM reports Amp
 runtime availability in `ASM.Extensions.ProviderSDK.capability_report/0` but
 keeps `namespaces: []` because Amp currently composes through the common ASM
@@ -668,11 +643,6 @@ Amp-native permission settings and UI suppression flags as SDK-owned behavior:
 mix run examples/promotion_path/sdk_direct_amp.exs \
   --prompt "Reply with exactly: amp sdk direct ok"
 ```
-
-Provider-native feature evidence is tracked in
-`guides/provider_behavior_manifest.md`. Add or update that manifest before
-translating any new Amp-specific setting, permission, MCP, task, skill, review,
-thread, or management behavior.
 
 ---
 
@@ -882,9 +852,7 @@ Full API documentation is available on [HexDocs](https://hexdocs.pm/amp_sdk).
 - [Threads](guides/threads.md) — multi-turn conversations and thread management
 - [Error Handling](guides/error-handling.md) — error kinds and recovery
 - [Testing](guides/testing.md) — unit and integration testing strategies
-- [Migrating to 0.7](guides/migrating-to-0.7.md) — capability, timeout, lifecycle, and result changes
-- [Migrating to 0.6](guides/migrating-to-0.6.md) — prior compatibility changes
-- [Provider Behavior Manifest](guides/provider_behavior_manifest.md) — evidence for Amp-native feature translation
+- [Migrating to 0.9](guides/migrating-to-0.9.md)
 
 ### Examples
 
@@ -900,12 +868,6 @@ See [examples/](examples/README.md) for runnable scripts. Run all with:
 mix docs
 open doc/index.html
 ```
-
----
-
-## License
-
-MIT -- see [LICENSE](LICENSE) for details.
 
 ---
 
@@ -944,3 +906,7 @@ session-control vocabulary used elsewhere in the CLI stack.
 This repo does **not** advertise a synthetic `system_prompt` surface through that runtime-neutral
 path. If a higher layer needs prompt intervention, it must use honest Amp thread controls rather
 than assume Claude/Gemini-style system prompt support exists here.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
